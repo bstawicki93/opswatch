@@ -3,15 +3,12 @@ import socket
 def tcp_checker(host: str, port: int) -> str:
     addr = (host, port)
     try:
-        connection_one = socket.create_connection(addr, timeout=3)
-       
+        with socket.create_connection(addr, timeout=3) as connection_one:
+            return "UP"
+                  
     except OSError as e:
         print(f"(kod {e.errno}): {e.strerror}")
         return "DOWN"
-
-    else:
-        connection_one.close()
-        return "UP"
 
     finally:
         print ("Zakończono sprawdzanie dostępności")
